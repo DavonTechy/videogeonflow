@@ -1,0 +1,87 @@
+gpu:
+  device: cuda
+  precision: fp16
+  xformers: true
+  vram_limit_mb: 15000
+  batch_size: 4
+
+comfyui:
+  url: http://127.0.0.1:8188
+  workflow: sd15_batch
+  checkpoint: dreamshaper_8.safetensors
+  resolution:
+    width: 768
+    height: 768
+  steps: 25
+  cfg_scale: 7.5
+  sampler: euler_a
+  scheduler: normal
+
+voice:
+  engine: piper
+  models:
+    en: en_US-lessac-medium
+    es: es_ES-sharvard-medium
+  sample_rate: 22050
+  speed: 1.0
+
+video:
+  fps: 30
+  resolution:
+    width: 1080
+    height: 1920
+  bitrate: 8M
+  codec: libx264
+  preset: medium
+  ken_burns:
+    enabled: true
+    zoom_range: [1.0, 1.15]
+    duration_per_image: 4
+  transitions:
+    enabled: true
+    type: crossfade
+    duration: 0.5
+  subtitles:
+    enabled: true
+    font_size: 48
+    font: Arial
+    color: white
+    outline_color: black
+    outline_width: 2
+    position: bottom
+    margin: 50
+  music:
+    enabled: true
+    volume: 0.15
+    fade_duration: 2.0
+
+output:
+  base_dir: ./output
+  structure: "{project}/{date}/{job_id}"
+  platforms:
+    tiktok:
+      max_duration: 60
+      bitrate: 8M
+    reels:
+      max_duration: 90
+      bitrate: 8M
+    shorts:
+      max_duration: 60
+      bitrate: 8M
+
+pipeline:
+  max_retries: 3
+  retry_delay_ms: 5000
+  timeout_per_stage_minutes: 30
+  concurrent_jobs: 1
+
+webhook:
+  enabled: true
+  port: 3000
+  rate_limit:
+    window_ms: 60000
+    max_requests: 10
+
+watcher:
+  enabled: true
+  debounce_ms: 1000

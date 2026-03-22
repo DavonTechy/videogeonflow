@@ -1,0 +1,24 @@
+{
+    "project": "example-video",
+    "language": "en",
+    "scenes": [
+        {
+            "prompt": "cinematic sunset over mountains, golden hour, dramatic clouds, 8k, highly detailed",
+            "negative_prompt": "blurry, low quality, distorted, ugly",
+            "voice_text": "Welcome to an incredible journey through nature's most breathtaking landscapes.",
+            "duration": 5
+        },
+        {
+            "prompt": "serene lake with perfect reflection, misty morning, peaceful atmosphere, photorealistic",
+            "negative_prompt": "blurry, low quality, distorted",
+            "voice_text": "Discover the beauty of untouched wilderness and tranquil waters.",
+            "duration": 5
+        },
+        {
+            "prompt": "ancient forest with sunbeams, magical atmosphere, moss covered trees, fantasy style",
+            "negative_prompt": "blurry, low quality, modern elements",
+            "voice_text": "Step into a world where time stands still and nature reigns supreme.",
+            "duration": 5
+        }
+    ]
+}
